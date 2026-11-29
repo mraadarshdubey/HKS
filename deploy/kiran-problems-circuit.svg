@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 958" width="1440" height="958" role="img" aria-labelledby="title description">
+  <title id="title">Where do your enquiries get lost?</title>
+  <desc id="description">Six marketing problems sit around an open circuit. Ads bring no enquiries, boosts bring no results, posts get no response, leads do not become sales, it is unclear what works, and nothing seems to stick. The open switch separates enquiries from customers.</desc>
+  <defs>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#ab2144"/>
+    </pattern>
+    <radialGradient id="dot-fade">
+      <stop offset="0.22" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="dot-mask" maskUnits="userSpaceOnUse" x="484" y="318" width="472" height="470">
+      <ellipse cx="720" cy="544" rx="234" ry="225" fill="url(#dot-fade)"/>
+    </mask>
+  </defs>
+
+  <rect width="1440" height="958" fill="#fbf5ef"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g fill="#8e0d24" font-size="86" font-weight="800" letter-spacing="-2">
+      <text x="86" y="132">Where do your</text>
+      <text x="86" y="219">enquiries get lost?</text>
+    </g>
+    <text x="91" y="278" fill="#451e31" font-size="28" font-weight="400">Yeh sab problems sirf isliye hain kyunki ek proper system nahi hai.</text>
+    <path d="M90 321H1350" stroke="#e9b8be"/>
+
+    <g aria-hidden="true">
+      <rect x="484" y="318" width="472" height="470" fill="url(#halftone)" mask="url(#dot-mask)" opacity=".23"/>
+
+      <g fill="none" stroke="#8e0d24" stroke-linecap="round" stroke-linejoin="round">
+        <!-- The two ends of this trace terminate at the open switch. -->
+        <path d="M609 540H595Q568 540 568 513V423Q568 381 610 381H631Q646 381 646 396V457
+                 M831 540H845Q872 540 872 513V423Q872 381 830 381H809Q794 381 794 396V457"
+              stroke-width="3" opacity=".25"/>
+        <path d="M609 540H595Q568 540 568 567V691Q568 739 616 739H824Q872 739 872 691V567Q872 540 845 540H831"
+              stroke-width="3.5"/>
+        <path d="M568 540V423Q568 381 610 381H663 M872 540V423Q872 381 830 381H777"
+              stroke-width="3.5"/>
+
+        <path d="M444 432H568 M444 550H568 M444 668H568
+                 M872 432H996 M872 550H996 M872 668H996"
+              stroke-width="1.25" opacity=".52"/>
+        <path d="M609 540H647 M793 540H831" stroke-width="5"/>
+        <path d="M647 540 765 476" stroke-width="10"/>
+        <path d="M792 488Q805 508 800 525" stroke-width="1.5" stroke-dasharray="2 8" opacity=".65"/>
+      </g>
+
+      <g fill="#fbf5ef" stroke="#8e0d24" stroke-width="2.5">
+        <circle cx="568" cy="432" r="6.5"/>
+        <circle cx="568" cy="550" r="6.5"/>
+        <circle cx="568" cy="668" r="6.5"/>
+        <circle cx="872" cy="432" r="6.5"/>
+        <circle cx="872" cy="550" r="6.5"/>
+        <circle cx="872" cy="668" r="6.5"/>
+        <circle cx="663" cy="381" r="4"/>
+        <circle cx="777" cy="381" r="4"/>
+      </g>
+      <g fill="#fbf5ef" stroke="#8e0d24" stroke-width="4">
+        <circle cx="647" cy="540" r="9"/>
+        <circle cx="793" cy="540" r="9"/>
+      </g>
+      <g fill="#8e0d24" font-size="13" font-weight="700" letter-spacing="1.2" text-anchor="middle">
+        <text x="647" y="578">ENQUIRIES</text>
+        <text x="793" y="578">CUSTOMERS</text>
+      </g>
+    </g>
+
+    <g font-size="25" font-weight="700" fill="#8e0d24">
+      <text x="91" y="422">Ads, but no enquiries</text>
+      <text x="91" y="540">Boosts, but no results</text>
+      <text x="91" y="658">Posts, but no response</text>
+      <text x="1020" y="422">Leads, but no sales</text>
+      <text x="1020" y="540">No idea what works</text>
+      <text x="1020" y="658">Nothing seems to stick</text>
+    </g>
+    <g fill="#451e31" font-size="21">
+      <text x="91" y="452">You spend on ads, but your<tspan x="91" dy="27">phone stays quiet.</tspan></text>
+      <text x="91" y="570">Paise jaate hain, result<tspan x="91" dy="27">nahi aata.</tspan></text>
+      <text x="91" y="688">Roz post karte ho, par<tspan x="91" dy="27">engagement zero.</tspan></text>
+      <text x="1020" y="452">Leads aate hain, par<tspan x="1020" dy="27">customer nahi bante.</tspan></text>
+      <text x="1020" y="570">Kaunsa ad kaam kar raha hai,<tspan x="1020" dy="27">pata nahi.</tspan></text>
+      <text x="1020" y="688">Courses aur agencies try<tspan x="1020" dy="27">kiye, par result nahi mila.</tspan></text>
+    </g>
+
+    <path d="M90 797H1350" stroke="#e9b8be"/>
+    <text x="89" y="878" fill="#8e0d24" font-size="40" font-weight="700" letter-spacing="-.5">A clear system is exactly what I help you build.</text>
+  </g>
+</svg>

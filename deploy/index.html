@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf5ef">
+  <title>Kiran Hajare</title>
+  <link rel="stylesheet" href="./kiran-preview-shared.css">
+  <style>
+    .hero { position: relative; isolation: isolate; padding-bottom: 15px; }
+    .name {
+      position: relative;
+      z-index: 1;
+      padding-top: clamp(7px, 2vw, 15px);
+      color: var(--cherry);
+      font: 800 clamp(25px, 10.5vw, 73px)/1 var(--type);
+      letter-spacing: .028em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .visual {
+      position: relative;
+      height: clamp(204px, 66vw, 420px);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .portrait-window {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      mask-image: linear-gradient(to bottom, #000 0 82%, transparent 100%);
+    }
+    .halftone {
+      position: absolute;
+      inset: 0 2% 0;
+      background: radial-gradient(circle, #eb8597 0 .75px, transparent 1.15px) 0 0 / 4.5px 4.5px;
+      mask-image: radial-gradient(ellipse closest-side at 50% 57%, #000 0 35%, transparent 100%);
+    }
+    .portrait {
+      position: absolute;
+      top: clamp(-77px, -12vw, -38px);
+      left: 50%;
+      width: min(109%, 610px);
+      height: auto;
+      transform: translateX(-50%);
+      filter: brightness(1.14);
+    }
+    .copy p {
+      max-width: 27ch;
+      font: 500 clamp(18px, 5.9vw, 28px)/1.17 var(--type);
+      letter-spacing: -.018em;
+    }
+    .story {
+      gap: .35em;
+      margin-top: 7px;
+      font-size: clamp(16px, 4.45vw, 24px);
+    }
+    .story span { font-size: 1.15em; }
+    .metrics { margin-top: 4px; padding: 0; }
+    .metrics li {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      align-items: baseline;
+      gap: 8px;
+      min-height: 48px;
+      padding-block: 7px;
+    }
+    .metrics li + li { border-top: 1px solid var(--rule); }
+    .metrics strong {
+      color: var(--cherry);
+      font: 800 clamp(21px, 6.8vw, 34px)/1.1 var(--type);
+      letter-spacing: -.025em;
+    }
+    .metrics span { font-size: clamp(14px, 4.05vw, 21px); line-height: 1.2; }
+
+    @media (min-width: 650px) and (max-width: 1023px) {
+      .hero { max-width: 670px; }
+      .copy p { max-width: 32ch; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 27%) 1fr minmax(0, 21.5%);
+        align-items: start;
+        min-height: max(550px, calc(100svh - var(--header-height)));
+        padding-block: clamp(235px, 37svh, 380px) 44px;
+      }
+      .name {
+        position: absolute;
+        inset: clamp(28px, 4.1vw, 64px) 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: .38em;
+        padding: 0;
+        font-size: clamp(62px, 9.55vw, 172px);
+        line-height: .95;
+        letter-spacing: .039em;
+      }
+      .visual {
+        position: absolute;
+        inset: clamp(32px, 4.6vw, 74px) 0 0;
+        height: auto;
+      }
+      .portrait-window {
+        mask-image: linear-gradient(to bottom, #000 0 80%, transparent 100%);
+      }
+      .portrait { top: 0; left: 49%; width: clamp(430px, 60%, 810px); }
+      .halftone {
+        inset: 7% 23% 9%;
+        background-image: radial-gradient(circle, #e98294 0 1.05px, transparent 1.55px);
+        background-size: 7px 7px;
+        mask-image: radial-gradient(ellipse closest-side, #000 0 42%, transparent 100%);
+      }
+      .copy, .metrics { position: relative; z-index: 3; }
+      .copy p { max-width: 19ch; font-size: clamp(21px, 2.15vw, 34px); line-height: 1.27; }
+      .story { margin-top: clamp(20px, 2.7vw, 43px); font-size: clamp(17px, 1.55vw, 25px); }
+      .metrics { grid-column: 3; margin-top: 0; }
+      .metrics li { display: block; min-height: 0; padding: clamp(11px, 1.45vw, 24px) 0 clamp(13px, 1.6vw, 26px) 5%; }
+      .metrics li:first-child { padding-top: 0; }
+      .metrics strong, .metrics span { display: block; }
+      .metrics strong { font-size: clamp(25px, 2.7vw, 43px); }
+      .metrics span { margin-top: 2px; font-size: clamp(16px, 1.5vw, 24px); }
+    }
+
+    .problems {
+      padding-block: clamp(48px, 5.1vw, 82px) clamp(54px, 5.5vw, 90px);
+    }
+    .problems-heading {
+      margin: 0;
+      color: var(--cherry);
+      font-size: clamp(31px, 9.1vw, 64px);
+      font-weight: 800;
+      letter-spacing: -.024em;
+      line-height: 1.02;
+    }
+    .problems-heading span { display: block; }
+    .problems-intro {
+      max-width: 68ch;
+      margin-top: clamp(14px, 1.7vw, 28px);
+      font-size: clamp(16px, 1.95vw, 28px);
+      line-height: 1.35;
+    }
+    .circuit-map {
+      margin-top: clamp(23px, 2.85vw, 44px);
+      padding-block-start: clamp(18px, 3.3vw, 50px);
+      border-top: 1px solid var(--rule);
+    }
+    .circuit-diagram {
+      display: block;
+      width: min(100%, 400px);
+      height: auto;
+      margin-inline: auto;
+      overflow: visible;
+      color: var(--cherry);
+    }
+    .circuit-spokes { display: none; }
+    .circuit-caption { font-size: 18px; }
+    .problems-list {
+      margin-block: 22px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .problems-list li { position: relative; padding: 0 0 23px 26px; }
+    .problems-list li:last-child { padding-bottom: 0; }
+    .problems-list li::before {
+      position: absolute;
+      top: .55em;
+      left: 5px;
+      width: 1px;
+      height: 100%;
+      background: var(--cherry);
+      content: "";
+    }
+    .problems-list li:last-child::before { display: none; }
+    .problems-list li::after {
+      position: absolute;
+      top: .37em;
+      left: 0;
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid var(--cherry);
+      border-radius: 50%;
+      background: var(--paper);
+      content: "";
+    }
+    .problems-list h3 {
+      margin: 0 0 .28em;
+      color: var(--cherry);
+      font-size: clamp(17px, 1.8vw, 25px);
+      line-height: 1.2;
+    }
+    .problems-list p {
+      max-width: 28ch;
+      font-size: clamp(15px, 1.5vw, 21px);
+      line-height: 1.35;
+    }
+    .problems-close {
+      margin-top: clamp(28px, 3.9vw, 61px);
+      padding-top: clamp(20px, 3.3vw, 50px);
+      border-top: 1px solid var(--rule);
+      color: var(--cherry);
+      font-size: clamp(23px, 2.8vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.012em;
+    }
+    @media (min-width: 1024px) {
+      .problems-heading { font-size: clamp(60px, 6vw, 86px); }
+      .circuit-content { position: relative; }
+      .circuit-diagram {
+        position: absolute;
+        inset: 0 28%;
+        width: 44%;
+        height: 100%;
+      }
+      .circuit-spokes { display: inline; }
+      .circuit-caption { font-size: 13px; }
+      .problems-list {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-columns: repeat(2, minmax(0, 26%));
+        grid-template-rows: repeat(3, minmax(min-content, 1fr));
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        aspect-ratio: 1260 / 354;
+        min-height: 255px;
+        margin: 0;
+      }
+      .problems-list li { padding: 6px 0; }
+      .problems-list li:last-child { padding-bottom: 6px; }
+      .problems-list li::before, .problems-list li::after { display: none; }
+    }
+    .editorial {
+      border-top: 1px solid var(--rule);
+      padding-block: clamp(3.5rem, 6.5vw, 7rem);
+    }
+    .editorial h2, .syllabus h3 {
+      margin: 0;
+      color: var(--cherry);
+      font-size: clamp(2.25rem, 5.5vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -.027em;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+    .section-lead, .profile-copy p, .tribe-copy p {
+      max-width: 65ch;
+      margin-top: clamp(14px, 1.6vw, 24px);
+      font-size: clamp(1rem, 1.8vw, 1.65rem);
+      line-height: 1.4;
+    }
+    .section-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .35em;
+      min-height: 44px;
+      color: var(--cherry);
+      font-size: clamp(1.05rem, 1.85vw, 1.7rem);
+      font-weight: 750;
+    }
+    .section-link:hover, .tribe-socials a:hover, .faq-list a:hover {
+      text-decoration: underline;
+      text-underline-offset: .22em;
+    }
+    .learning-method, .result-cases, .result-quotes {
+      padding: 0;
+      list-style: none;
+    }
+    .learning-method {
+      --method-gap: 20px;
+      position: relative;
+      display: grid;
+      gap: var(--method-gap);
+      margin-block: clamp(32px, 4vw, 65px);
+    }
+    .learning-method li { position: relative; padding-left: 25px; }
+    .learning-method li:not(:last-child)::after {
+      position: absolute;
+      inset: 12px auto auto 5px;
+      width: 1px;
+      height: calc(100% + var(--method-gap));
+      background: var(--cherry);
+      content: "";
+    }
+    .learning-method li::before {
+      position: absolute;
+      z-index: 1;
+      top: 6px;
+      left: 0;
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--cherry);
+      border-radius: 50%;
+      background: var(--paper);
+      content: "";
+    }
+    .learning-method h3, .result-cases h3 {
+      margin: 0 0 .25em;
+      color: var(--cherry);
+      font-size: clamp(1.15rem, 2.15vw, 2rem);
+      line-height: 1.15;
+    }
+    .learning-method p, .syllabus dl, .result-cases p, .result-quotes p, .faq-list {
+      font-size: clamp(1rem, 1.45vw, 1.4rem);
+      line-height: 1.4;
+    }
+    .syllabus, .profile-grid, .tribe-grid, .faq-grid { display: grid; gap: clamp(24px, 4.5vw, 70px); }
+    .syllabus h3 { max-width: 8ch; font-size: clamp(2rem, 4.8vw, 4.4rem); }
+    .syllabus dl { margin: 0; }
+    .syllabus dl div { display: grid; gap: 3px; padding: .65em 0; border-bottom: 1px solid var(--rule); }
+    .syllabus dt { font-weight: 750; }
+    .syllabus dd { margin: 0; }
+    .system-link { margin-top: clamp(20px, 3vw, 48px); }
+
+    .results-heading { display: grid; align-items: end; gap: 24px; }
+    .results-heading h2 { max-width: 12ch; }
+    .results-total { font-size: clamp(1.1rem, 2.55vw, 2.2rem); }
+    .results-total strong {
+      display: block;
+      color: var(--cherry);
+      font-size: clamp(2.3rem, 6vw, 5.7rem);
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+    .result-cases {
+      display: grid;
+      margin-top: clamp(24px, 3.8vw, 58px);
+      border-top: 1px solid var(--cherry);
+    }
+    .result-cases li { padding-block: 20px; }
+    .result-cases li + li { border-top: 1px solid var(--rule); }
+    .result-cases h3 { font-size: clamp(1.45rem, 3.1vw, 2.9rem); }
+    .result-cases p + p { margin-top: .45em; }
+    .result-quotes {
+      display: grid;
+      padding: clamp(18px, 2.6vw, 42px);
+      margin-top: 12px;
+      background: #f9e8e6;
+    }
+    .result-quotes li + li { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule); }
+    .result-quotes blockquote { margin: 0; }
+    .result-quotes blockquote p { font-style: italic; font-weight: 600; }
+    .result-quotes cite { display: block; margin-top: 12px; color: var(--cherry); font-style: normal; font-weight: 700; }
+    .results-note { margin-top: 16px; font-size: .9rem; }
+
+    .profile-grid, .tribe-grid { align-items: center; }
+    .editorial-portrait { margin: 0; }
+    .editorial-portrait-frame { position: relative; isolation: isolate; }
+    .editorial-portrait img {
+      display: block;
+      width: min(100%, 27rem);
+      height: auto;
+      margin-inline: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      filter: brightness(1.1);
+    }
+    .editorial-portrait figcaption { margin-top: 10px; font-size: clamp(.85rem, 1.2vw, 1.08rem); }
+    .editorial-portrait figcaption strong { color: var(--cherry); }
+    .profile-copy .section-link { margin-top: 18px; }
+    .profile-copy .profile-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding-top: 15px;
+      border-top: 1px solid var(--rule);
+      font-size: clamp(.92rem, 1.45vw, 1.3rem);
+      font-weight: 700;
+    }
+    .editorial-dots { position: relative; isolation: isolate; }
+    .editorial-dots::before {
+      position: absolute;
+      z-index: -1;
+      inset: 5% 2% 0;
+      background: radial-gradient(circle, #e98294 0 1px, transparent 1.55px) 0 0 / 7px 7px;
+      mask-image: radial-gradient(ellipse closest-side, #000 15%, transparent 100%);
+      opacity: .65;
+      pointer-events: none;
+      content: "";
+    }
+    .tribe-cta {
+      margin-top: clamp(18px, 2.7vw, 42px);
+      padding: .6em 1.05em;
+      border-radius: 7px;
+      color: var(--paper);
+      background: var(--cherry);
+    }
+    .tribe-socials { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; }
+    .tribe-socials a + a { padding-left: 14px; border-left: 1px solid var(--rule); }
+    .tribe-community-icon { display: none; }
+    .tribe-network { display: block; width: min(100%, 500px); height: auto; margin-inline: auto; color: var(--cherry); }
+
+    .faq-list details { border-top: 1px solid var(--rule); }
+    .faq-list details:last-child { border-bottom: 1px solid var(--rule); }
+    .faq-list summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-block: .85em;
+      min-height: 44px;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { color: var(--cherry); font-size: 1.25em; line-height: 1; content: "+" / ""; }
+    .faq-list details[open] summary::after { content: "−" / ""; }
+    .faq-list details p { padding: 0 24px 1.05em 0; }
+    .faq-list details p a { color: var(--cherry); text-decoration: underline; text-underline-offset: .2em; }
+
+    @media (width < 700px) {
+      .syllabus { gap: 1rem; }
+      .syllabus h3 { max-width: none; font-size: clamp(1.65rem, 7.5vw, 2rem); text-wrap: normal; }
+      .syllabus > .editorial-dots::before { inset: -.35rem 0 -.35rem 38%; opacity: .45; }
+      .tribe-copy h2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: .25rem .75rem;
+        max-inline-size: 24rem;
+        font-size: clamp(1.9rem, 8.75vw, 2.25rem);
+        text-wrap: normal;
+      }
+      .tribe-heading-topic {
+        grid-column: 1 / -1;
+        font-size: clamp(1.4rem, 6.6vw, 1.75rem);
+        line-height: 1.12;
+      }
+      .tribe-community-icon {
+        display: block;
+        grid-area: 1 / 2;
+        width: clamp(44px, 12vw, 54px);
+        height: auto;
+      }
+    }
+
+    @media (min-width: 700px) {
+      .learning-method { --method-gap: clamp(16px, 3vw, 46px); grid-template-columns: repeat(3, 1fr); }
+      .learning-method::before {
+        position: absolute;
+        inset: 6px calc((100% - 2 * var(--method-gap)) / 6) auto;
+        height: 1px;
+        background: var(--cherry);
+        content: "";
+      }
+      .learning-method li { padding: 26px 0 0; }
+      .learning-method li::before { top: 0; left: calc(50% - 6px); width: 13px; height: 13px; }
+      .learning-method li:not(:last-child)::after { display: none; }
+      .syllabus { grid-template-columns: .85fr 1.75fr; }
+      .syllabus dl div { grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap: 14px; }
+      .results-heading { grid-template-columns: minmax(0, 1fr) auto; }
+      .result-cases, .result-quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .result-cases li { padding: clamp(20px, 2.6vw, 40px) clamp(13px, 2vw, 32px); }
+      .result-cases li:first-child { padding-left: 0; }
+      .result-cases li + li { border-top: 0; border-left: 1px solid var(--rule); }
+      .result-quotes li + li { margin: 0 0 0 clamp(10px, 2.2vw, 30px); padding: 0 0 0 clamp(10px, 2.2vw, 30px); border: 0; border-left: 1px solid var(--rule); }
+      .profile-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); }
+      .tribe-grid, .faq-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+      .faq-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); }
+
+    }
+    @media (min-width: 1024px) {
+      .syllabus h3 { max-width: 11ch; }
+      .profile-copy h2 { font-size: clamp(2.5rem, 4.65vw, 4.8rem); }
+      .tribe-copy h2 { font-size: clamp(2.5rem, 4vw, 4.5rem); }
+      .faq-grid h2 { font-size: clamp(2.45rem, 3.85vw, 4.25rem); text-wrap: wrap; }
+    }
+  </style>
+  <link rel="stylesheet" href="./kiran-preview-motion.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner shell">
+      <a class="brand" href="./kiran-hero-preview.html" aria-label="Hello Kiran Sheth, home">
+        <img class="brand-art" src="HKS/HKS-React/public/LOGO.webp" width="600" height="600" alt="">
+      </a>
+      <a class="booking" href="https://rzp.io/rzp/IPZgTGU" target="_blank" rel="noopener noreferrer">Book a free call</a>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="navigation" id="main-navigation" aria-label="Main navigation" hidden>
+        <ul class="nav-groups">
+          <li class="nav-group">
+            <button class="group-toggle" type="button" aria-expanded="false" aria-controls="about-links">About</button>
+            <ul class="subnav" id="about-links" hidden>
+              <li><a href="./kiran-my-story-preview.html">My Story</a></li>
+              <li><a href="./kiran-books-preview.html">Books</a></li>
+              <li><a href="./kiran-mission-preview.html">Mission</a></li>
+              <li><a href="./kiran-press-preview.html">Press</a></li>
+              <li><a href="./kiran-contact-preview.html">Contact</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button class="group-toggle" type="button" aria-expanded="false" aria-controls="company-links">Companies</button>
+            <ul class="subnav" id="company-links" hidden>
+              <li><a href="./kiran-platforms-preview.html">Software Platforms</a></li>
+              <li><a href="./kiran-business-development-preview.html">Business Development</a></li>
+              <li><a href="./kiran-personal-development-preview.html">Personal Development</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button class="group-toggle" type="button" aria-expanded="false" aria-controls="content-links">Content</button>
+            <ul class="subnav" id="content-links" hidden>
+              <li><a href="./kiran-podcasts-preview.html">Podcasts</a></li>
+              <li><a href="./kiran-youtube-preview.html">YouTube</a></li>
+              <li><a href="./kiran-socials-preview.html">Socials</a></li>
+              <li><a href="./kiran-articles-preview.html">Articles</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell">
+      <h1 class="name"><span>Kiran</span> <span>Hajare</span></h1>
+      <div class="visual" aria-hidden="true">
+        <div class="halftone"></div>
+        <div class="portrait-window">
+          <img class="portrait" src="HKS/HKS-React/public/k1.webp" width="1200" height="1801" alt="" fetchpriority="high">
+        </div>
+      </div>
+      <div class="copy">
+        <p>I help small business owners get daily enquiries with a simple ad system.</p>
+        <a class="story" href="./kiran-my-story-preview.html">Read my story <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="metrics" role="list" aria-label="Business metrics">
+        <li><strong>₹1 Crore+</strong><span>spent on ads</span></li>
+        <li><strong>50,000+</strong><span>people trained</span></li>
+        <li><strong>30,000+</strong><span>using the system</span></li>
+      </ul>
+    </section>
+    <section class="problems shell" id="problems" aria-labelledby="problems-heading">
+      <h2 class="problems-heading" id="problems-heading"><span>Where do your</span> <span>enquiries get lost?</span></h2>
+      <p class="problems-intro">Yeh sab problems sirf isliye hain kyunki ek proper system nahi hai.</p>
+      <div class="circuit-map">
+        <div class="circuit-content">
+          <svg class="circuit-diagram" viewBox="444 373 552 354" width="552" height="354" preserveAspectRatio="none" role="img" aria-labelledby="circuit-title">
+            <title id="circuit-title">An open switch separates enquiries from customers.</title>
+            <defs>
+              <pattern id="circuit-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.15" fill="currentColor"/>
+              </pattern>
+              <radialGradient id="circuit-fade">
+                <stop offset=".22" stop-color="white"/>
+                <stop offset="1" stop-color="white" stop-opacity="0"/>
+              </radialGradient>
+              <mask id="circuit-mask" maskUnits="userSpaceOnUse" x="484" y="373" width="472" height="354">
+                <ellipse cx="720" cy="550" rx="234" ry="177" fill="url(#circuit-fade)"/>
+              </mask>
+            </defs>
+            <rect x="484" y="373" width="472" height="354" fill="url(#circuit-dots)" mask="url(#circuit-mask)" opacity=".23"/>
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M568 540V423Q568 381 610 381H631Q646 381 646 396V457 M872 540V423Q872 381 830 381H809Q794 381 794 396V457" stroke-width="3" opacity=".25"/>
+              <path d="M609 540H595Q568 540 568 567V691Q568 739 616 739H824Q872 739 872 691V567Q872 540 845 540H831 M568 540V423Q568 381 610 381H663 M872 540V423Q872 381 830 381H777" stroke-width="3.5"/>
+              <path class="circuit-spokes" d="M444 432H568 M444 550H568 M444 668H568 M872 432H996 M872 550H996 M872 668H996" stroke-width="1.25" opacity=".52"/>
+              <path d="M609 540H647 M793 540H831" stroke-width="5"/>
+              <path d="M647 540 765 476" stroke-width="10"/>
+              <path d="M792 488Q805 508 800 525" stroke-width="1.5" stroke-dasharray="2 8" opacity=".65"/>
+            </g>
+            <g fill="var(--paper)" stroke="currentColor" stroke-width="2.5">
+              <circle cx="568" cy="432" r="6.5"/><circle cx="872" cy="432" r="6.5"/>
+              <circle cx="568" cy="550" r="6.5"/><circle cx="872" cy="550" r="6.5"/>
+              <circle cx="568" cy="668" r="6.5"/><circle cx="872" cy="668" r="6.5"/>
+              <circle cx="663" cy="381" r="4"/><circle cx="777" cy="381" r="4"/>
+            </g>
+            <g fill="var(--paper)" stroke="currentColor" stroke-width="4">
+              <circle cx="647" cy="540" r="9"/><circle cx="793" cy="540" r="9"/>
+            </g>
+            <g class="circuit-caption" fill="currentColor" font-weight="700" letter-spacing="1.2" text-anchor="middle">
+              <text x="647" y="578">ENQUIRIES</text>
+              <text x="793" y="578">CUSTOMERS</text>
+            </g>
+            <circle class="motion-circuit-pulse" cx="610" cy="540" r="6" fill="currentColor" stroke="var(--paper)" stroke-width="2" aria-hidden="true"/>
+          </svg>
+          <ul class="problems-list" role="list">
+            <li><h3>Ads, but no enquiries</h3><p>You spend on ads, but your phone stays quiet.</p></li>
+            <li><h3>Boosts, but no results</h3><p>Paise jaate hain, result nahi aata.</p></li>
+            <li><h3>Posts, but no response</h3><p>Roz post karte ho, par engagement zero.</p></li>
+            <li><h3>Leads, but no sales</h3><p>Leads aate hain, par customer nahi bante.</p></li>
+            <li><h3>No idea what works</h3><p>Kaunsa ad kaam kar raha hai, pata nahi.</p></li>
+            <li><h3>Nothing seems to stick</h3><p>Courses aur agencies try kiye, par result nahi mila.</p></li>
+          </ul>
+        </div>
+      </div>
+      <p class="problems-close">A clear system is exactly what I help you build.</p>
+    </section>
+    <section class="editorial shell" id="system" aria-labelledby="system-heading">
+      <h2 id="system-heading">From ads to real customers.</h2>
+      <p class="section-lead">A simple system for running Meta Ads, getting enquiries, and following up.</p>
+      <ul class="learning-method" role="list">
+        <li><h3>Step-by-step system</h3><p>Know what to do and when.</p></li>
+        <li><h3>Practical learning</h3><p>Build skills by working through real campaigns.</p></li>
+        <li><h3>Simple language</h3><p>Clear guidance you can put to work.</p></li>
+      </ul>
+      <div class="syllabus">
+        <div class="editorial-dots"><h3>What you’ll learn</h3></div>
+        <dl>
+          <div><dt>Meta Ads setup</dt><dd>Set up and run campaigns correctly.</dd></div>
+          <div><dt>Low-budget leads</dt><dd>Work with a daily ad budget of ₹200–500.</dd></div>
+          <div><dt>Ads that convert</dt><dd>Choose creative, copy, and targeting.</dd></div>
+          <div><dt>AI for faster ads</dt><dd>Create ads and test ideas faster.</dd></div>
+          <div><dt>Lead conversion</dt><dd>Turn interested leads into customers.</dd></div>
+          <div><dt>Clear next steps</dt><dd>Know what to do after each campaign.</dd></div>
+          <div><dt>WhatsApp follow-up</dt><dd>Build a process for replying to leads.</dd></div>
+          <div><dt>Build your brand</dt><dd>Earn trust and recognition online.</dd></div>
+        </dl>
+      </div>
+      <a class="section-link system-link" href="https://rzp.io/rzp/IPZgTGU" target="_blank" rel="noopener noreferrer">Book a free call <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="editorial shell" id="results" aria-labelledby="results-heading">
+      <div class="results-heading">
+        <h2 id="results-heading">Small steps.<br>Real results.</h2>
+        <p class="results-total editorial-dots"><strong>30,000+</strong> using the system</p>
+      </div>
+      <ul class="result-cases" aria-label="Case studies" role="list">
+        <li>
+          <h3>1st sale</h3>
+          <p><strong>Within 15 days of joining</strong></p>
+          <p>Meta Ads, targeting, and follow-up.</p>
+        </li>
+        <li>
+          <h3>10–20 enquiries</h3>
+          <p><strong>Per day on a small budget</strong></p>
+          <p>Lead magnet and WhatsApp follow-up.</p>
+        </li>
+        <li>
+          <h3>Brand authority</h3>
+          <p><strong>Built from scratch</strong></p>
+          <p>Content strategy and Meta Ads.</p>
+        </li>
+      </ul>
+      <ul class="result-quotes" aria-label="Testimonials" role="list">
+        <li><blockquote><p>“Maine khud apna pehla ad chalaya aur 3 din mein customers aane lage.”</p></blockquote><cite>Ramesh Kale · Pune</cite></li>
+        <li><blockquote><p>“Aaj roz 5–7 enquiries aati hain.”</p></blockquote><cite>Sunita Patil · Nashik</cite></li>
+        <li><blockquote><p>“45 din mein mera batch full ho gaya.”</p></blockquote><cite>Mahesh Jadhav · Aurangabad</cite></li>
+      </ul>
+      <p class="results-note">Individual results may vary.</p>
+    </section>
+
+    <section class="editorial shell profile-grid" id="about-kiran" aria-labelledby="profile-heading">
+      <figure class="editorial-portrait">
+        <div class="editorial-portrait-frame editorial-dots">
+          <img src="HKS/HKS-React/public/k1.webp" width="1200" height="1801" alt="Kiran Hajare in a plum waistcoat" loading="lazy" decoding="async">
+        </div>
+        <figcaption><strong>Kiran Hajare</strong> · Digital Marketing Expert &amp; Growth Strategist</figcaption>
+      </figure>
+      <div class="profile-copy">
+        <h2 id="profile-heading">Hi, I’m Kiran Hajare.</h2>
+        <p>A few years ago, I was running a small business and doing what everyone suggested: posting on Instagram and running ads.</p>
+        <p>After spending more than ₹1 crore on ads, I learned how to build a system for getting enquiries and following up.</p>
+        <p>Today, I teach that same step-by-step framework to entrepreneurs.</p>
+        <a class="section-link" href="./kiran-my-story-preview.html">Read my full story <span aria-hidden="true">↗</span></a>
+        <p class="profile-proof"><span>50,000+ people trained</span><span>30,000+ using the system</span></p>
+      </div>
+    </section>
+
+    <section class="editorial shell tribe-grid" id="community" aria-labelledby="tribe-heading">
+      <div class="tribe-copy">
+        <h2 id="tribe-heading">
+          <span class="tribe-heading-count">Join 70,000+</span> <span class="tribe-heading-topic">Marathi business owners.</span>
+          <svg class="tribe-community-icon" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <circle cx="32" cy="32" r="31" fill="#f4dce0"/>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="15" r="3.5"/>
+              <path d="M25 25a7 7 0 0 1 14 0"/>
+              <circle cx="19" cy="37" r="3.5"/>
+              <path d="M12 47a7 7 0 0 1 14 0"/>
+              <circle cx="45" cy="37" r="3.5"/>
+              <path d="M38 47a7 7 0 0 1 14 0"/>
+              <path d="m24 23-5 8m21-8 5 8M28 44h8" stroke-dasharray="1 3.3" opacity=".55"/>
+            </g>
+          </svg>
+        </h2>
+        <p>The Marathi Business Tribe brings entrepreneurs together to learn Meta Ads, build sales systems, and share what works.</p>
+        <a class="section-link tribe-cta" href="https://marathibusinesstribe.com/" target="_blank" rel="noopener noreferrer">Explore the Tribe <span aria-hidden="true">↗</span></a>
+        <nav class="tribe-socials" aria-label="Community social links">
+          <a href="https://www.instagram.com/hellokiransheth/">Instagram</a>
+          <a href="https://www.youtube.com/@hellokiransheth">YouTube</a>
+          <a href="https://www.facebook.com/hellokiransheth/">Facebook</a>
+        </nav>
+      </div>
+      <div class="editorial-dots" aria-hidden="true">
+        <svg class="tribe-network" width="480" height="480" viewBox="0 0 480 480">
+          <g stroke="currentColor" stroke-width="3" fill="var(--paper)">
+            <path d="M65 65 415 415M415 65 65 415" fill="none"/>
+            <circle cx="240" cy="240" r="122"/>
+            <circle cx="65" cy="65" r="45"/><circle cx="415" cy="65" r="45"/>
+            <circle cx="65" cy="415" r="45"/><circle cx="415" cy="415" r="45"/>
+          </g>
+          <g stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M44 61h42l-6-12H50Zm3 0v22h13V71h10v12h13V61"/>
+            <path d="M415 52q-12-8-23-4v29q11-4 23 4 12-8 23-4V48q-11-4-23 4v29"/>
+            <path d="M45 413a20 15 0 1 1 9 13l-10 4 4-9a20 15 0 0 1-3-8Z"/>
+            <path d="M398 432v-8h8v8Zm13 0v-15h8v15Zm13 0v-22h8v22ZM396 416q18-3 37-23m-9 1 9-1-1 8"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="56" cy="413" r="1.8"/><circle cx="65" cy="413" r="1.8"/><circle cx="74" cy="413" r="1.8"/>
+            <text x="240" y="238" font-size="71" font-weight="800" text-anchor="middle">MBT</text>
+            <text x="240" y="267" font-size="15" font-weight="700" letter-spacing="2" text-anchor="middle">MARATHI</text>
+            <text x="240" y="287" font-size="15" font-weight="700" letter-spacing="2" text-anchor="middle">BUSINESS TRIBE</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="editorial shell faq-grid" id="faq" aria-labelledby="faq-heading">
+      <div class="editorial-dots"><h2 id="faq-heading">Simple answers. No complicated jargon.</h2></div>
+      <div class="faq-list">
+        <details name="common-questions" open>
+          <summary>I’m a small business owner. Will this work for me?<span class="motion-disclosure" aria-hidden="true"></span></summary>
+          <p>The framework is built for small business owners who want a clearer way to run ads and follow up with leads.</p>
+        </details>
+        <details name="common-questions">
+          <summary>Can I learn if I’ve never run ads before?<span class="motion-disclosure" aria-hidden="true"></span></summary>
+          <p>Yes. The training starts with the basics, using plain language and step-by-step examples. You don’t need prior experience running ads.</p>
+        </details>
+        <details name="common-questions">
+          <summary>What budget do I need to start running ads?<span class="motion-disclosure" aria-hidden="true"></span></summary>
+          <p>The training covers how to get started with a daily ad budget of ₹200–500 and how to increase it as your business grows.</p>
+        </details>
+        <details name="common-questions">
+          <summary>Can I speak directly with Kiran?<span class="motion-disclosure" aria-hidden="true"></span></summary>
+          <p>Yes. <a href="https://rzp.io/rzp/IPZgTGU" target="_blank" rel="noopener noreferrer">Book a free call</a> to discuss your business and get specific guidance.</p>
+        </details>
+        <details name="common-questions">
+          <summary>How are Meta Ads different from boosting a post?<span class="motion-disclosure" aria-hidden="true"></span></summary>
+          <p>Boosting promotes an existing post. Meta Ads Manager lets you set up campaigns with more control over who you reach and what you want them to do.</p>
+        </details>
+        <details name="common-questions">
+          <summary>How long will it take to see results?<span class="motion-disclosure" aria-hidden="true"></span></summary>
+          <p>Some people start seeing results in 15–30 days. The timing varies with your market and how you apply the system.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner shell">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="./kiran-hero-preview.html" aria-label="Hello Kiran Sheth, home">
+            <img class="brand-art" src="HKS/HKS-React/public/LOGO.webp" width="600" height="600" alt="" loading="lazy">
+          </a>
+          <p class="footer-description">More admissions. Better conversions.<br>Helping educational institutes grow.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <div>
+            <h2>About</h2>
+            <ul role="list">
+              <li><a href="./kiran-my-story-preview.html">My Story</a></li>
+              <li><a href="./kiran-books-preview.html">Books</a></li>
+              <li><a href="./kiran-mission-preview.html">Mission</a></li>
+              <li><a href="./kiran-press-preview.html">Press</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Companies</h2>
+            <ul role="list">
+              <li><a href="./kiran-platforms-preview.html">Platforms</a></li>
+              <li><a href="./kiran-business-development-preview.html">Business Development</a></li>
+              <li><a href="./kiran-personal-development-preview.html">Personal Development</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Content</h2>
+            <ul role="list">
+              <li><a href="./kiran-podcasts-preview.html">Podcasts</a></li>
+              <li><a href="./kiran-youtube-preview.html">YouTube</a></li>
+              <li><a href="./kiran-socials-preview.html">Socials</a></li>
+              <li><a href="./kiran-articles-preview.html">Articles</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-utility">
+        <nav class="footer-legal" aria-label="Legal and contact">
+          <a href="./kiran-privacy-policy-preview.html">Privacy</a>
+          <a href="./kiran-terms-of-service-preview.html">Terms</a>
+          <a href="./kiran-contact-preview.html">Contact</a>
+        </nav>
+        <p>© 2026 Kiran Hajare</p>
+      </div>
+      <p class="footer-credit">Designed &amp; Developed By <a href="https://kaxon.in/">KAXON</a></p>
+    </div>
+  </footer>
+  <script src="./kiran-preview-navigation.js" defer></script>
+  <script src="./kiran-preview-motion.js" defer></script>
+</body>
+</html>
