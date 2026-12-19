@@ -7,3 +7,6 @@ dist-ssr/
 playwright-report/
 test-results/
 verify-output/
+
+._*
+.DS_Store

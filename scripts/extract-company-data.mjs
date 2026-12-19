@@ -48,7 +48,7 @@ const files = [
   ['src/data/businessDevelopment.js', 'BUSINESS_DEV_DATA', 'business-development.html'],
   ['src/data/personalDevelopment.js', 'PERSONAL_DEV_DATA', 'personal-development.html'],
   ['src/data/platforms.js', 'PLATFORMS_DATA', 'platforms.html'],
-  ['src/data/privacyPolicy.js', 'PRIVACY_POLICY_DATA', 'privacy-policy.html'],
+  ['src/data/legalPrivacy.js', 'PRIVACY_POLICY_DATA', 'privacy-policy.html'],
   ['src/data/termsOfService.js', 'TERMS_OF_SERVICE_DATA', 'terms-of-service.html'],
   ['src/data/contact.js', 'CONTACT_DATA', 'contact.html'],
 ];

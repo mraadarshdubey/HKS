@@ -12,7 +12,10 @@ const app = (
   </StrictMode>
 );
 
-if (rootElement.hasChildNodes()) {
+// In dev the root only holds the `<!--app-html-->` placeholder comment, which
+// hasChildNodes() counts as content -> bogus hydration mismatch. Only hydrate
+// when the prerenderer actually put markup (an element) inside #root.
+if (rootElement.firstElementChild) {
   hydrateRoot(rootElement, app);
 } else {
   createRoot(rootElement).render(app);

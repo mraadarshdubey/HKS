@@ -1,7 +1,7 @@
 import SiteLayout from '../components/layout/SiteLayout';
 import SeoHead from '../components/layout/SeoHead';
 import ExtractedTree from '../components/shared/ExtractedTree';
-import { PRIVACY_POLICY_DATA } from '../data/privacyPolicy';
+import { PRIVACY_POLICY_DATA } from '../data/legalPrivacy';
 
 export default function PrivacyPolicyPage({ route }) {
   return (
